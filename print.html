@@ -158,33 +158,67 @@
   </div>
 
   <div class="print-dock">
-    <button class="print-btn" onclick="window.print()">
+    <button class="print-btn" id="print-btn">
       <svg class="print-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 6 2 18 2 18 9"></polyline>
         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
         <rect x="6" y="14" width="12" height="8"></rect>
       </svg>
-      PRINT LABEL
+      <span id="print-btn-text">PRINT LABEL</span>
     </button>
   </div>
 
 <script>
 (function() {
-  // Map URL "label" param to the right image + title
+  // Each label has a preview PNG (for screen) and a source PDF (for native printing)
   var LABELS = {
-    'A_big':    { file: 'labels/TiteCoat_A_label_big.png',    title: 'PART A &middot; LARGE' },
-    'A_small':  { file: 'labels/TiteCoat_A_label_small.png',  title: 'PART A &middot; SMALL' },
-    'B_big':    { file: 'labels/TiteCoat_B_label_big.png',    title: 'PART B HARDENER &middot; LARGE' },
-    'B_small':  { file: 'labels/TiteCoat_B_label_small.png',  title: 'PART B HARDENER &middot; SMALL' }
+    'A_big':    { img: 'labels/TiteCoat_A_label_big.png',    pdf: 'labels/TiteCoat_A_label_big.pdf',    title: 'PART A &middot; LARGE', filename: 'TiteCoat_Part_A_Large.pdf' },
+    'A_small':  { img: 'labels/TiteCoat_A_label_small.png',  pdf: 'labels/TiteCoat_A_label_small.pdf',  title: 'PART A &middot; SMALL', filename: 'TiteCoat_Part_A_Small.pdf' },
+    'B_big':    { img: 'labels/TiteCoat_B_label_big.png',    pdf: 'labels/TiteCoat_B_label_big.pdf',    title: 'PART B HARDENER &middot; LARGE', filename: 'TiteCoat_Part_B_Large.pdf' },
+    'B_small':  { img: 'labels/TiteCoat_B_label_small.png',  pdf: 'labels/TiteCoat_B_label_small.pdf',  title: 'PART B HARDENER &middot; SMALL', filename: 'TiteCoat_Part_B_Small.pdf' }
   };
   var params = new URLSearchParams(window.location.search);
   var key = params.get('label') || 'A_big';
   var entry = LABELS[key] || LABELS['A_big'];
 
-  var img = document.getElementById('label-img');
-  img.src = entry.file;
+  document.getElementById('label-img').src = entry.img;
   document.getElementById('label-title').innerHTML = entry.title;
   document.title = entry.title.replace('&middot;', '-') + ' - TiteCoat Bucket Labels';
+
+  // Detect iOS (iPhone/iPad). iOS Safari window.print() is unreliable,
+  // so on iOS we use the Web Share API to hand the PDF to the native
+  // share sheet — where "Print" sits at the top as a one-tap action.
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var btn = document.getElementById('print-btn');
+  var btnText = document.getElementById('print-btn-text');
+
+  btn.addEventListener('click', async function() {
+    if (isIOS && navigator.canShare) {
+      try {
+        btnText.textContent = 'OPENING…';
+        var resp = await fetch(entry.pdf);
+        var blob = await resp.blob();
+        var file = new File([blob], entry.filename, { type: 'application/pdf' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'TiteCoat Label' });
+          btnText.textContent = 'PRINT LABEL';
+          return;
+        }
+      } catch (err) {
+        // User canceled, or share unsupported for files — fall through
+      }
+      btnText.textContent = 'PRINT LABEL';
+    }
+    // Non-iOS, or iOS without Share API: use native print dialog
+    try {
+      window.print();
+    } catch (err) {
+      // Last-ditch: open the PDF directly so the user has something to print
+      window.location.href = entry.pdf;
+    }
+  });
 })();
 </script>
 </body>

@@ -134,18 +134,24 @@
     color: #666;
     margin-top: 4px;
   }
-  .coming-soon {
-    text-align: center;
-    padding: 40px 20px;
-    background: white;
-    border: 2px dashed #ccc;
-    border-radius: 8px;
-    color: #888;
+  .color-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
   }
-  .coming-soon-icon {
-    font-size: 32px;
-    margin-bottom: 8px;
-    opacity: 0.4;
+  .color-card {
+    padding: 16px 12px;
+  }
+  .color-code {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .color-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    letter-spacing: 0.5px;
   }
   footer {
     text-align: center;
@@ -215,9 +221,19 @@
 
   <section>
     <div class="section-title">Color Labels (Eagle Recans)</div>
-    <div class="coming-soon">
-      <div class="coming-soon-icon">&#9881;</div>
-      <div>Coming soon &mdash; 12 stock colorants</div>
+    <div class="grid color-grid">
+      <a class="label-card color-card" href="print.html?label=C_RD6106"><div class="color-code">RD 6106</div><div class="color-name">WHITE RUTILE</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6107"><div class="color-code">RD 6107</div><div class="color-name">HIGH STRENGTH WHITE</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6206"><div class="color-code">RD 6206</div><div class="color-name">TRUE GRAY</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6207"><div class="color-code">RD 6207</div><div class="color-name">CHARCOAL GRAY</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6301"><div class="color-code">RD 6301</div><div class="color-name">TRAFFIC YELLOW</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6401"><div class="color-code">RD 6401</div><div class="color-name">SIGNAL ORANGE</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6501"><div class="color-code">RD 6501</div><div class="color-name">TRAFFIC RED</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6601"><div class="color-code">RD 6601</div><div class="color-name">GREEN</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6704"><div class="color-code">RD 6704</div><div class="color-name">BEIGE</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6802"><div class="color-code">RD 6802</div><div class="color-name">LIGHT BLUE</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6806"><div class="color-code">RD 6806</div><div class="color-name">MEDIUM BLUE</div></a>
+      <a class="label-card color-card" href="print.html?label=C_RD6823"><div class="color-code">RD 6823</div><div class="color-name">CARBAZOLE VIOLET</div></a>
     </div>
   </section>
 

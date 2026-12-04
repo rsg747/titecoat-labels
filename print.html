@@ -177,6 +177,22 @@
     'B_big':    { img: 'labels/TiteCoat_B_label_big.png',    pdf: 'labels/TiteCoat_B_label_big.pdf',    title: 'PART B HARDENER &middot; LARGE', filename: 'TiteCoat_Part_B_Large.pdf' },
     'B_small':  { img: 'labels/TiteCoat_B_label_small.png',  pdf: 'labels/TiteCoat_B_label_small.pdf',  title: 'PART B HARDENER &middot; SMALL', filename: 'TiteCoat_Part_B_Small.pdf' }
   };
+  var COLORS = {
+    'RD6106': 'WHITE RUTILE', 'RD6107': 'HIGH STRENGTH WHITE',
+    'RD6206': 'TRUE GRAY', 'RD6207': 'CHARCOAL GRAY',
+    'RD6301': 'TRAFFIC YELLOW', 'RD6401': 'SIGNAL ORANGE',
+    'RD6501': 'TRAFFIC RED', 'RD6601': 'GREEN',
+    'RD6704': 'BEIGE', 'RD6802': 'LIGHT BLUE',
+    'RD6806': 'MEDIUM BLUE', 'RD6823': 'CARBAZOLE VIOLET'
+  };
+  Object.keys(COLORS).forEach(function(code) {
+    LABELS['C_' + code] = {
+      img: 'labels/TiteCoat_Color_' + code + '.png',
+      pdf: 'labels/TiteCoat_Color_' + code + '.pdf',
+      title: code.replace('RD', 'RD ') + ' &middot; ' + COLORS[code],
+      filename: 'TiteCoat_Color_' + code + '.pdf'
+    };
+  });
   var params = new URLSearchParams(window.location.search);
   var key = params.get('label') || 'A_big';
   var entry = LABELS[key] || LABELS['A_big'];

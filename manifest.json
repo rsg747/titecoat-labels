@@ -1,0 +1,15 @@
+{
+  "name": "TiteCoat Bucket Labels",
+  "short_name": "TiteCoat Labels",
+  "description": "Print Part A and Part B bucket labels for TiteCoat clear coat.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#111111",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/icon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

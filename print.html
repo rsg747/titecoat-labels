@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print Label &middot; TiteCoat Bucket Labels</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#111111">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #2a2a2a;
+    color: #1a1a1a;
+  }
+  body { min-height: 100vh; padding-bottom: 120px; }
+
+  /* Top toolbar — always visible on screen, hidden on print */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #111;
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+  .back-link {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.85;
+  }
+  .back-link:hover { opacity: 1; }
+  .label-title {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  /* Big fixed print button at bottom of screen */
+  .print-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(42,42,42,1), rgba(42,42,42,0.9));
+    display: flex;
+    justify-content: center;
+  }
+  .print-btn {
+    background: #111;
+    color: white;
+    padding: 18px 48px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    min-width: 280px;
+    max-width: 480px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .print-btn:hover { background: #333; }
+  .print-btn:active { transform: translateY(1px); }
+  .print-icon {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  /* On-screen label preview */
+  .preview-wrap {
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .preview {
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hint {
+    text-align: center;
+    color: #bbb;
+    font-size: 13px;
+    margin-top: 12px;
+    padding: 0 16px;
+  }
+
+  /* ----- PRINT STYLES ----- */
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  @media print {
+    html, body { background: white; }
+    .toolbar, .print-dock, .hint { display: none !important; }
+    .preview-wrap {
+      padding: 0;
+      margin: 0;
+    }
+    .preview {
+      width: 8.5in;
+      height: 11in;
+      max-width: none;
+      box-shadow: none;
+      border-radius: 0;
+      page-break-inside: avoid;
+    }
+    .preview img {
+      width: 8.5in;
+      height: 11in;
+      object-fit: contain;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="back-link" href="./">&#8592; All labels</a>
+    <span class="label-title" id="label-title">Label</span>
+    <span style="width:60px"></span>
+  </div>
+
+  <div class="preview-wrap">
+    <div class="preview">
+      <img id="label-img" src="" alt="Label preview">
+    </div>
+  </div>
+  <div class="hint">
+    Tip &middot; make sure &quot;Scale: 100%&quot; or &quot;Actual Size&quot; is selected in the print dialog.
+  </div>
+
+  <div class="print-dock">
+    <button class="print-btn" onclick="window.print()">
+      <svg class="print-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      PRINT LABEL
+    </button>
+  </div>
+
+<script>
+(function() {
+  // Map URL "label" param to the right image + title
+  var LABELS = {
+    'A_big':    { file: 'labels/TiteCoat_A_label_big.png',    title: 'PART A &middot; LARGE' },
+    'A_small':  { file: 'labels/TiteCoat_A_label_small.png',  title: 'PART A &middot; SMALL' },
+    'B_big':    { file: 'labels/TiteCoat_B_label_big.png',    title: 'PART B HARDENER &middot; LARGE' },
+    'B_small':  { file: 'labels/TiteCoat_B_label_small.png',  title: 'PART B HARDENER &middot; SMALL' }
+  };
+  var params = new URLSearchParams(window.location.search);
+  var key = params.get('label') || 'A_big';
+  var entry = LABELS[key] || LABELS['A_big'];
+
+  var img = document.getElementById('label-img');
+  img.src = entry.file;
+  document.getElementById('label-title').innerHTML = entry.title;
+  document.title = entry.title.replace('&middot;', '-') + ' - TiteCoat Bucket Labels';
+})();
+</script>
+</body>
+</html>

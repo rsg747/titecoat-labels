@@ -134,6 +134,34 @@
     color: #666;
     margin-top: 4px;
   }
+  .doc-card {
+    text-align: center;
+    padding: 20px 16px;
+  }
+  .doc-icon {
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .doc-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+  .doc-detail {
+    font-size: 11px;
+    color: #666;
+  }
+  .doc-pending {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: #fafafa;
+  }
+  .doc-pending:hover {
+    transform: none;
+    box-shadow: none;
+  }
   .color-grid {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 10px;
@@ -216,6 +244,32 @@
         <div class="card-size">Small</div>
         <div class="card-detail">4 per sheet &middot; quarter-sheet paper</div>
       </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Documents (SDS &amp; TDS)</div>
+    <div class="grid">
+      <a class="label-card doc-card" href="labels/TiteCoat_SDS_Colorants.pdf" target="_blank" rel="noopener">
+        <div class="doc-icon">&#128196;</div>
+        <div class="doc-name">Colorants SDS</div>
+        <div class="doc-detail">Umbrella SDS covering all 13 Eagle RD colorants</div>
+      </a>
+      <div class="label-card doc-card doc-pending">
+        <div class="doc-icon">&#128196;</div>
+        <div class="doc-name">Part A SDS</div>
+        <div class="doc-detail">Pending chemist finalization</div>
+      </div>
+      <div class="label-card doc-card doc-pending">
+        <div class="doc-icon">&#128196;</div>
+        <div class="doc-name">Part B SDS</div>
+        <div class="doc-detail">Pending chemist finalization</div>
+      </div>
+      <div class="label-card doc-card doc-pending">
+        <div class="doc-icon">&#128196;</div>
+        <div class="doc-name">Technical Data Sheet</div>
+        <div class="doc-detail">Pending final revision</div>
+      </div>
     </div>
   </section>
 
